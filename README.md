@@ -1,36 +1,100 @@
-# F1 Top-10 Predictor
+# Formula 1 Top 10 Race Finish Predictor
 
-CS 439 project by Mohammad Abuawad and Veer Patel. Can recent driver results, constructor form, and circuit history predict a race's top ten?
+**Rutgers University | CS 439: Introduction to Data Science | Fall 2026**
 
-## Run it
+**Team:** Veer Patel and Mohammad Abuawad
 
-Save the [Kaggle ZIP](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) as `data/kaggle-f1.zip`. It is already in the local working copy. From the project folder:
+## Project Overview
 
-```sh
-python3 -m pip install -r requirements.txt
-python3 prepare_data.py
-python3 predict.py
-python3 -m unittest
-```
+This project explores whether historical Formula 1 race results can help predict which drivers will finish in the top 10 of a Grand Prix.
 
-`prepare_data.py` combines Kaggle with [Jolpica's 2025 results](https://api.jolpi.ca/ergast/f1/2025/results/). `predict.py` prints the scores and saves the results, season breakdown, and plots in `results/`. Git ignores local data and results.
+Instead of predicting the exact finishing order, our goal is to identify the ten drivers most likely to finish in the points-paying positions. We study how recent driver performance, constructor (team) performance, and past results at the same circuit contribute to these predictions.
 
-## What we're comparing
+Our main research question is: **Does circuit history improve top-10 predictions after accounting for recent driver and constructor performance?**
 
-Random Forest and Logistic Regression train on 2019–2022 and predict 2023–2025. Each model gets ten picks per race. We compare the average number of correct picks against the previous race's top ten and the previous top ten at the same circuit.
+## Dataset
 
-The professor suggested accounting for the car and sparse track history. We compare driver form alone, driver plus constructor, and all three with circuit history. Constructor form uses the driver's current team's last five race appearances. The circuit rate blends the driver's prior finishes at that track with three starts at their overall prior rate. Both features use results from earlier races. Constructor IDs follow the source, so a new ID starts a new history.
+We use Formula 1 race results from 2019 through 2025, combining two sources:
 
-See [REPORT_NOTES.md](REPORT_NOTES.md) for experiment results and report notes.
+- **Kaggle Formula 1 World Championship dataset:** Historical results from 2019–2024.
+- **Jolpica-F1 API:** Race results for the 2025 season.
 
-## Use PostgreSQL
+The combined dataset contains **3,038 driver-race observations across 152 Grands Prix**.
 
-The script reads the CSV by default. To run from PostgreSQL, create a local database named `f1`, then run these commands from the project folder after preparing the data:
+Each observation represents one driver's entry in a race. Our target is whether that driver finished in the top 10.
 
-```sh
-export F1_DATABASE_URL=postgresql://localhost/f1
-psql "$F1_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f postgres.sql
-python3 predict.py
-```
+## Machine Learning Approach
 
-Set the connection string for your local installation. PostgreSQL needs the `psql` command available in your terminal.
+We compare two classification models:
+
+- Random Forest
+- Logistic Regression
+
+Each model is trained on races from **2019–2022** and evaluated on unseen races from **2023–2025**.
+
+We test three groups of features:
+
+1. Recent driver performance
+2. Recent driver and constructor performance
+3. Recent driver, constructor, and circuit performance
+
+All features are calculated using results from earlier races to avoid using future information.
+
+For each test race, the models rank drivers by their predicted probability of finishing in the top 10 and select the ten highest-ranked drivers.
+
+## Results
+
+We evaluate performance by counting how many of the ten predicted drivers actually finished in the top 10.
+
+| Method | Average Correct Picks |
+|---|---:|
+| Logistic Regression (all features) | **7.529 / 10** |
+| Random Forest (all features) | 7.371 / 10 |
+| Previous-race baseline | 6.900 / 10 |
+| Previous-circuit baseline | 6.551 / 10 |
+
+The previous-circuit baseline covers 69 test races, while the other methods cover 70.
+
+Logistic Regression achieved the highest overall score. Circuit history provided a small improvement over the driver-and-constructor feature combination, although adding constructor performance alone did not improve results.
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `prepare_data.py` | Loads, combines, and cleans race data |
+| `predict.py` | Builds features, trains models, and evaluates predictions |
+| `test_predict.py` | Tests feature calculations and checks for data leakage |
+| `postgres.sql` | Creates and populates the PostgreSQL database |
+| `REPORT_NOTES.md` | Detailed results, findings, and limitations |
+| `requirements.txt` | Python dependencies |
+
+## Running the Project
+
+1. Install the dependencies:
+
+   `python3 -m pip install -r requirements.txt`
+
+2. Download the [Kaggle dataset](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) and save the ZIP file as `data/kaggle-f1.zip`.
+
+3. Prepare the dataset:
+
+   `python3 prepare_data.py`
+
+4. Run the models and generate results:
+
+   `python3 predict.py`
+
+5. Run the tests:
+
+   `python3 -m unittest`
+
+The project uses CSV files by default and also includes a PostgreSQL database setup in postgres.sql.
+
+## Tools and Technologies
+
+Python, Pandas, NumPy, scikit-learn, Matplotlib, PostgreSQL, and Git.
+
+## Data Sources
+
+- [Formula 1 World Championship Dataset — Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020)
+- [Jolpica-F1 API](https://github.com/jolpica/jolpica-f1)
