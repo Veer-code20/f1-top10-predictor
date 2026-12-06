@@ -26,17 +26,22 @@ def kaggle_results():
         drivers = read("drivers")
         drivers["driver_name"] = drivers["forename"] + " " + drivers["surname"]
         circuits = read("circuits").rename(columns={"name": "circuit_name"})
-        rows = (results.merge(races[["raceId", "season", "round", "race_date",
-                                    "race_name", "circuitId"]], on="raceId", validate="many_to_one")
-                .merge(drivers[["driverId", "driverRef", "driver_name"]], on="driverId",
-                       validate="many_to_one")
-                .merge(circuits[["circuitId", "circuitRef", "circuit_name"]], on="circuitId",
-                       validate="many_to_one")
-                .merge(read("constructors")[["constructorId", "constructorRef"]],
-                       on="constructorId", validate="many_to_one")
-                .merge(read("status"), on="statusId", validate="many_to_one")
-                .rename(columns={"driverRef": "driver_id", "circuitRef": "circuit_id",
-                                 "constructorRef": "constructor_id"}))
+        race_details = races[["raceId", "season", "round", "race_date", "race_name", "circuitId"]]
+        driver_details = drivers[["driverId", "driverRef", "driver_name"]]
+        circuit_details = circuits[["circuitId", "circuitRef", "circuit_name"]]
+        constructor_details = read("constructors")[["constructorId", "constructorRef"]]
+
+        race_results = results.merge(race_details, on="raceId", validate="many_to_one")
+        race_results = race_results.merge(driver_details, on="driverId", validate="many_to_one")
+        race_results = race_results.merge(circuit_details, on="circuitId", validate="many_to_one")
+        race_results = race_results.merge(
+            constructor_details, on="constructorId", validate="many_to_one"
+        )
+        race_results = race_results.merge(read("status"), on="statusId", validate="many_to_one")
+        rows = race_results.rename(columns={
+            "driverRef": "driver_id", "circuitRef": "circuit_id",
+            "constructorRef": "constructor_id",
+        })
     rows = rows[rows["season"].between(2019, 2024)].copy()
     rows["source"] = "Kaggle"
     return rows
@@ -92,8 +97,12 @@ def api_results(season):
 def main():
     historical = kaggle_results()
     print("Kaggle race counts:", historical.groupby("season")["round"].nunique().to_dict(), flush=True)
-    # Use Jolpica only for races missing from Kaggle.
-    api = pd.concat([api_results(2024), api_results(2025)], ignore_index=True)
+    # Get 2024 from Jolpica only if Kaggle is missing a round.
+    kaggle_2024_rounds = set(historical.loc[historical["season"] == 2024, "round"])
+    if set(range(1, 25)).issubset(kaggle_2024_rounds):
+        api = api_results(2025)
+    else:
+        api = pd.concat([api_results(2024), api_results(2025)], ignore_index=True)
     kaggle_keys = pd.MultiIndex.from_frame(historical[["season", "round"]])
     api_keys = pd.MultiIndex.from_frame(api[["season", "round"]])
     rows = pd.concat([historical, api.loc[~api_keys.isin(kaggle_keys)]], ignore_index=True)

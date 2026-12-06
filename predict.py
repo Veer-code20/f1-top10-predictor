@@ -54,29 +54,37 @@ def make_features(results):
         }
 
         for driver in race.itertuples(index=False):
-            prior_starts = driver_history[driver.driver_id]
-            recent = prior_starts[-HISTORY_WINDOW:]
-            track = circuit_history[driver.driver_id, circuit]
-            recent_finish, recent_top10, recent_dnf = history_stats(recent)
-            track_finish, _, _ = history_stats(track)
-            driver_prior = (sum(top10 for _, top10, _ in prior_starts) / len(prior_starts)
-                            if prior_starts else NO_HISTORY_RATE)
-            track_successes = sum(top10 for _, top10, _ in track)
-            track_top10 = (track_successes + CIRCUIT_PRIOR_STARTS * driver_prior) / (
-                len(track) + CIRCUIT_PRIOR_STARTS
+            driver_starts = driver_history[driver.driver_id]
+            recent_starts = driver_starts[-HISTORY_WINDOW:]
+            circuit_starts = circuit_history[driver.driver_id, circuit]
+            recent_finish, recent_top10, recent_dnf = history_stats(recent_starts)
+            track_finish, _, _ = history_stats(circuit_starts)
+            driver_top10_rate = NO_HISTORY_RATE
+            if driver_starts:
+                driver_top10_rate = sum(top10 for _, top10, _ in driver_starts) / len(driver_starts)
+
+            # Give the driver's overall rate the weight of three circuit starts.
+            circuit_top10_finishes = sum(top10 for _, top10, _ in circuit_starts)
+            prior_top10_finishes = CIRCUIT_PRIOR_STARTS * driver_top10_rate
+            smoothed_circuit_rate = (circuit_top10_finishes + prior_top10_finishes) / (
+                len(circuit_starts) + CIRCUIT_PRIOR_STARTS
             )
-            team_races = constructor_history[driver.constructor_id][-HISTORY_WINDOW:]
-            team_form = (sum(hits for hits, _ in team_races) /
-                         sum(starts for _, starts in team_races)
-                         if team_races else NO_HISTORY_RATE)
+
+            # Use the driver's current team's history, even after a team change.
+            recent_team_races = constructor_history[driver.constructor_id][-HISTORY_WINDOW:]
+            team_top10_rate = NO_HISTORY_RATE
+            if recent_team_races:
+                team_top10_finishes = sum(hits for hits, _ in recent_team_races)
+                team_starts = sum(starts for _, starts in recent_team_races)
+                team_top10_rate = team_top10_finishes / team_starts
             features.append({
                 "season": season, "round": round_number, "driver_id": driver.driver_id,
                 "driver_name": driver.driver_name, "top10": driver.top10,
                 "recent_finish": recent_finish, "recent_top10_rate": recent_top10,
-                "recent_dnf_rate": recent_dnf, "recent_starts": len(recent),
-                "constructor_top10_rate": team_form,
-                "circuit_finish": track_finish, "circuit_top10_rate": track_top10,
-                "circuit_starts": len(track), "has_circuit_history": int(bool(track)),
+                "recent_dnf_rate": recent_dnf, "recent_starts": len(recent_starts),
+                "constructor_top10_rate": team_top10_rate,
+                "circuit_finish": track_finish, "circuit_top10_rate": smoothed_circuit_rate,
+                "circuit_starts": len(circuit_starts), "has_circuit_history": int(bool(circuit_starts)),
             })
 
         # Add this race's results after making everyone's features.
@@ -159,6 +167,8 @@ def main():
         avg_correct=("correct", "mean"), races=("correct", "size"), avg_picks=("picks", "mean")
     )
     wide = scores.pivot(index=["season", "round"], columns="method", values="correct")
+    # Compare methods on the same 69 races. The circuit baseline has no pick
+    # for one race because that circuit had no earlier race in the dataset.
     common = wide.dropna()
     summary["avg_correct_common_races"] = common.mean()
     results_dir = ROOT / "results"
