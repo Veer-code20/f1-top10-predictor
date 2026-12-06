@@ -109,8 +109,10 @@ def main():
     rows["top10"] = (rows["position"].between(1, 10).fillna(False)
                      & rows["started"] & ~rows["dnf"] & ~excluded)
     rows = rows[COLUMNS].sort_values(["season", "round", "driver_id"])
-    assert not rows.duplicated(["season", "round", "driver_id"]).any()
-    assert rows[COLUMNS[:8] + ["status", "constructor_id"]].notna().all().all()
+    assert not rows.duplicated(["season", "round", "driver_id"]).any(), "Duplicate driver entries for a race."
+    required = COLUMNS[:8] + ["status", "constructor_id"]
+    missing = rows[required].columns[rows[required].isna().any()].tolist()
+    assert not missing, f"Missing values in required columns: {missing}."
     expected = {2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24, 2025: 24}
     actual = rows.groupby("season")["round"].nunique().to_dict()
     if actual != expected:

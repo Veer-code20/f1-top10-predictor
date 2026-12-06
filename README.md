@@ -63,8 +63,6 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 |---|---|
 | `prepare_data.py` | Loads, combines, and cleans race data |
 | `predict.py` | Builds features, trains models, and evaluates predictions |
-| `test_predict.py` | Tests feature calculations and checks for data leakage |
-| `postgres.sql` | Creates and populates the PostgreSQL database |
 | `requirements.txt` | Python dependencies |
 
 ## Running the Project
@@ -83,17 +81,11 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 
    `python3 predict.py`
 
-   The script prints average correct picks per race. It saves the season breakdown and PNG graphs in `results/`.
-
-5. Run the tests:
-
-   `python3 -m unittest`
-
-The project also supports PostgreSQL. The database setup is in `postgres.sql`.
+   The script shows the two main models, the previous-race baseline, and one example race. Open `results/comparison.png` for the main scores and `results/feature_comparison.png` to see what changes when team and circuit history are added. The detailed CSVs are saved separately in `results/report/`.
 
 ## Tools and Technologies
 
-Python, Pandas, NumPy, scikit-learn, Matplotlib, PostgreSQL, and Git.
+Python, Pandas, NumPy, scikit-learn, Matplotlib, and Git.
 
 ## Data Sources
 
