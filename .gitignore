@@ -1,0 +1,20 @@
+/data/
+/results/
+.venv/
+venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local credentials and editor files
+.env.*
+!.env.example
+*.pem
+*.key
+.pgpass
+credentials.json
+.vscode/
+.idea/
+.pytest_cache/
+*.py[cod]
