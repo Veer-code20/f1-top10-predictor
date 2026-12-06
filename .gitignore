@@ -18,3 +18,6 @@ credentials.json
 .idea/
 .pytest_cache/
 *.py[cod]
+
+# Internal research notes
+/REPORT_NOTES.md

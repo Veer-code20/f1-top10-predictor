@@ -186,17 +186,6 @@ def main():
     )
     by_season["avg_correct_common_races"] = common.groupby(level="season").mean().stack()
     by_season.to_csv(results_dir / "season_summary.csv")
-    print(f"All methods available in {len(common)} of {len(wide)} races.")
-    for model_name in ["Random Forest", "Logistic Regression"]:
-        gain = (wide[f"{model_name}: driver + constructor + circuit"]
-                - wide[f"{model_name}: driver + constructor"])
-        print(f"{model_name} circuit difference: {gain.mean():+.3f} picks per race")
-    print()
-    print(summary[["avg_correct", "races"]].round(3).to_string())
-    print()
-    print(by_season["avg_correct"].unstack("season").round(3).to_string())
-
-
     ax = summary["avg_correct_common_races"].sort_values().plot.barh(
         figsize=(11, 5),
         xlim=(0, 10), xlabel="Average correct picks", title="Comparison on shared test races")
@@ -233,6 +222,14 @@ def main():
     ax.figure.tight_layout()
     ax.figure.savefig(results_dir / "circuit_history.png", dpi=160)
     plt.close("all")
+
+    print(f"\nAverage correct top-10 picks per race ({len(wide)} test races)\n")
+    print(f'{"Method":<53} {"Avg. correct":>12} {"Races":>6}')
+    ranked = summary.sort_values("avg_correct", ascending=False)
+    for method, row in ranked.iterrows():
+        print(f'{method:<53} {row["avg_correct"]:>12.3f} {int(row["races"]):>6}')
+    print(f"\nScores and PNG graphs saved in {results_dir}")
+    print("Season breakdown: season_summary.csv")
 
 
 if __name__ == "__main__":

@@ -65,7 +65,6 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 | `predict.py` | Builds features, trains models, and evaluates predictions |
 | `test_predict.py` | Tests feature calculations and checks for data leakage |
 | `postgres.sql` | Creates and populates the PostgreSQL database |
-| `REPORT_NOTES.md` | Detailed results, findings, and limitations |
 | `requirements.txt` | Python dependencies |
 
 ## Running the Project
@@ -80,15 +79,17 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 
    `python3 prepare_data.py`
 
-4. Run the models and generate results:
+4. Run the models:
 
    `python3 predict.py`
+
+   The script prints average correct picks per race. It saves the season breakdown and PNG graphs in `results/`.
 
 5. Run the tests:
 
    `python3 -m unittest`
 
-The project uses CSV files by default and also includes a PostgreSQL database setup in postgres.sql.
+The project also supports PostgreSQL. The database setup is in `postgres.sql`.
 
 ## Tools and Technologies
 
