@@ -1,5 +1,20 @@
-/data/
-/results/
+# Include the cleaned data and final outputs only.
+/data/*
+!/data/race_results.csv
+/results/*
+!/results/comparison.png
+!/results/feature_comparison.png
+!/results/report/
+/results/report/*
+!/results/report/picks.csv
+!/results/report/race_scores.csv
+!/results/report/season_summary.csv
+!/results/report/summary.csv
+*.zip
+*.tmp
+*.swp
+/team_top10_rate.png
+/no_circuit_history.png
 .venv/
 venv/
 .env

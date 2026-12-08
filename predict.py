@@ -1,5 +1,6 @@
 from collections import defaultdict
 from pathlib import Path
+from random import choice
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -102,53 +103,44 @@ def make_features(results):
     return pd.DataFrame(features), baseline_picks
 
 
-def forest():
-    return make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
-                         RandomForestClassifier(n_estimators=200, random_state=439))
+def train_models(train, test, feature_sets):
+    test = test.copy()
+    y_train = train["top10"]
+    forest_columns = []
+    logistic_columns = []
+    for feature_name, columns in feature_sets.items():
+        X_train = train[columns]
+        X_test = test[columns]
+
+        forest = make_pipeline(
+            SimpleImputer(strategy="median", add_indicator=True),
+            RandomForestClassifier(n_estimators=200, random_state=439),
+        )
+        forest.fit(X_train, y_train)
+        forest_name = f"Random Forest: {feature_name}"
+        test[forest_name] = forest.predict_proba(X_test)[:, 1]
+
+        logistic = make_pipeline(
+            SimpleImputer(strategy="median", add_indicator=True),
+            StandardScaler(),
+            LogisticRegression(max_iter=1000),
+        )
+        logistic.fit(X_train, y_train)
+        logistic_name = f"Logistic Regression: {feature_name}"
+        test[logistic_name] = logistic.predict_proba(X_test)[:, 1]
+
+        forest_columns.append(forest_name)
+        logistic_columns.append(logistic_name)
+
+    return test, forest_columns + logistic_columns
 
 
-def logistic():
-    return make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
-                         StandardScaler(), LogisticRegression(max_iter=1000))
-
-
-def main():
-    races = read_races().sort_values(["season", "round", "driver_id"])
-    features, baseline_picks = make_features(races)
-    recent_columns = ["recent_finish", "recent_top10_rate", "recent_dnf_rate", "recent_starts"]
-    constructor_columns = recent_columns + ["constructor_top10_rate"]
-    full_columns = constructor_columns + [
-        "circuit_finish", "circuit_top10_rate", "circuit_starts", "has_circuit_history"
-    ]
-    train = features[features["season"].between(2019, 2022)]
-    test = features[features["season"].between(2023, 2025)].copy()
-
-    train_count = train.groupby(["season", "round"]).ngroups
-    test_count = test.groupby(["season", "round"]).ngroups
-    assert train_count == 82, f"Expected 82 training races (2019–2022), found {train_count}."
-    assert test_count == 70, f"Expected 70 test races (2023–2025), found {test_count}."
-    assert train["season"].max() < test["season"].min(), "Training and test seasons overlap."
-
-    feature_sets = {
-        "driver only": recent_columns,
-        "driver + constructor": constructor_columns,
-        "driver + constructor + circuit": full_columns,
-    }
-    experiments = {}
-    for model_name, build_model in [("Random Forest", forest), ("Logistic Regression", logistic)]:
-        for feature_name, columns in feature_sets.items():
-            experiments[f"{model_name}: {feature_name}"] = (build_model(), columns)
-
-    full_forest = "Random Forest: driver + constructor + circuit"
-    for name, (model, columns) in experiments.items():
-        model.fit(train[columns], train["top10"])
-        test[name] = model.predict_proba(test[columns])[:, 1]
-
+def score_races(test, model_columns, baseline_picks):
     scores, picks = [], []
     for (season, round_number), race in test.groupby(["season", "round"]):
         actual = set(race.loc[race["top10"], "driver_id"])
         predictions = baseline_picks[season, round_number].copy()
-        for name in experiments:
+        for name in model_columns:
             ranked = race.sort_values([name, "driver_id"], ascending=[False, True]).head(10)
             assert len(ranked) == 10, f"{season} round {round_number}: fewer than 10 drivers."
             predictions[name] = set(ranked["driver_id"])
@@ -162,7 +154,34 @@ def main():
                     picks.append({"season": season, "round": round_number, "method": name,
                                   "driver": driver.driver_name, "correct": driver.top10})
 
-    scores = pd.DataFrame(scores)
+    return pd.DataFrame(scores), pd.DataFrame(picks)
+
+
+def main():
+    races = read_races().sort_values(["season", "round", "driver_id"])
+    features, baseline_picks = make_features(races)
+    recent_columns = ["recent_finish", "recent_top10_rate", "recent_dnf_rate", "recent_starts"]
+    constructor_columns = recent_columns + ["constructor_top10_rate"]
+    full_columns = constructor_columns + [
+        "circuit_finish", "circuit_top10_rate", "circuit_starts", "has_circuit_history"
+    ]
+    train = features[features["season"].between(2019, 2022)]
+    test = features[features["season"].between(2023, 2025)]
+
+    train_count = train.groupby(["season", "round"]).ngroups
+    test_count = test.groupby(["season", "round"]).ngroups
+    assert train_count == 82, f"Expected 82 training races (2019–2022), found {train_count}."
+    assert test_count == 70, f"Expected 70 test races (2023–2025), found {test_count}."
+    assert train["season"].max() < test["season"].min(), "Training and test seasons overlap."
+
+    feature_sets = {
+        "driver only": recent_columns,
+        "driver + constructor": constructor_columns,
+        "driver + constructor + circuit": full_columns,
+    }
+    test, model_columns = train_models(train, test, feature_sets)
+    scores, picks = score_races(test, model_columns, baseline_picks)
+
     summary = scores.groupby("method").agg(
         avg_correct=("correct", "mean"), races=("correct", "size"), avg_picks=("picks", "mean")
     )
@@ -175,13 +194,14 @@ def main():
     report_dir = results_dir / "report"
     report_dir.mkdir(parents=True, exist_ok=True)
     scores.to_csv(report_dir / "race_scores.csv", index=False)
-    pd.DataFrame(picks).to_csv(report_dir / "picks.csv", index=False)
+    picks.to_csv(report_dir / "picks.csv", index=False)
     summary.to_csv(report_dir / "summary.csv")
     by_season = scores.groupby(["season", "method"]).agg(
         avg_correct=("correct", "mean"), races=("correct", "size"), avg_picks=("picks", "mean")
     )
     by_season["avg_correct_common_races"] = common.groupby(level="season").mean().stack()
     by_season.to_csv(report_dir / "season_summary.csv")
+    full_forest = "Random Forest: driver + constructor + circuit"
     full_logistic = "Logistic Regression: driver + constructor + circuit"
     main_scores = summary.loc[[full_forest, full_logistic, "Previous race"], "avg_correct"]
     main_scores.index = ["Random Forest", "Logistic Regression", "Previous race"]
@@ -209,14 +229,16 @@ def main():
 
     plt.close("all")
 
-    print(f"\nAverage correct top-10 picks ({len(wide)} test races)")
+    print(f"\nHow many drivers did the models get right? ({len(wide)} races)\n")
+    print("Each model picks 10 drivers. We count who finished in the top 10,")
+    print("in any order, then average the correct picks across all races.\n")
     for method, score in main_scores.items():
-        print(f"  {method:<20} {score:.2f} / 10")
-    print("Both models use driver, team, and circuit history.")
-    print("The previous-race baseline can make fewer than ten picks after lineup changes.")
+        label = "Pick last race's top ten" if method == "Previous race" else method
+        print(f"  {label}: {score:.2f} out of 10")
+    print("\nThe last-race picks only include drivers who entered the next race.")
 
-    # Use the first test race so the example isn't picked based on its score.
-    season, round_number = wide.index[0]
+    # Pick a test race at random for the example, regardless of its score.
+    season, round_number = choice(list(wide.index))
     example = test[(test["season"] == season) & (test["round"] == round_number)]
     actual = races[(races["season"] == season) & (races["round"] == round_number)]
     actual = actual[actual["top10"]].sort_values("position")
@@ -230,15 +252,20 @@ def main():
         print(f"  {mark} {guess.driver_name:<32} P{int(finish.position):<2} {finish.driver_name}")
     print(f"  {len(hits)} / 10 correct. A star marks a correct pick.")
 
-    print("\nDid more history help?")
-    print("  Change in average correct picks at each step:")
+    print("\nDid more information help?\n")
+    print("Driver results only > add team results > add results from the same track:")
     for model in feature_scores:
         driver, team, circuit = feature_scores[model]
-        print(f"  {model}: team form {team - driver:+.2f}, "
-              f"then circuit history {circuit - team:+.2f}")
+        print(f"  {model}: {driver:.2f} > {team:.2f} > {circuit:.2f}")
+    print()
+    if (feature_scores.iloc[1] < feature_scores.iloc[0]).all():
+        print("Team results lowered both scores.")
+    if (feature_scores.iloc[2] > feature_scores.iloc[1]).all():
+        print("Adding track results helped both models.")
 
     print(f"\nPresentation graphs: {results_dir / 'comparison.png'}")
     print(f"                     {results_dir / 'feature_comparison.png'}")
+
     print("Detailed scores and picks: results/report/")
 
 

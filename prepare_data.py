@@ -15,7 +15,53 @@ COLUMNS = ["season", "round", "race_date", "race_name", "circuit_id",
            "started", "dnf", "top10", "source", "constructor_id"]
 
 
-def kaggle_results():
+def api_results(season):
+    cache = DATA / f"jolpica_{season}.json"
+    if cache.exists():
+        records = json.loads(cache.read_text())
+    else:
+        # A single race can be split across two API pages.
+        races = {}
+        offset = 0
+        while True:
+            url = f"{API}/{season}/results/?limit=100&offset={offset}"
+            request = Request(url, headers={"User-Agent": "CS439-F1Top10/1.0"})
+            with urlopen(request, timeout=60) as response:
+                page = json.load(response)["MRData"]
+            count = 0
+            for race in page["RaceTable"]["Races"]:
+                saved = races.setdefault(race["round"], {**race, "Results": []})
+                saved["Results"].extend(race["Results"])
+                count += len(race["Results"])
+            offset += count
+            if offset == int(page["total"]) and offset:
+                break
+            if not count or offset > int(page["total"]):
+                raise ValueError(f"Incomplete Jolpica response for {season}")
+            time.sleep(0.4)
+        records = list(races.values())
+        temporary = cache.with_suffix(".tmp")
+        temporary.write_text(json.dumps(records))
+        temporary.replace(cache)
+
+    rows = []
+    for race in records:
+        for result in race["Results"]:
+            driver = result["Driver"]
+            rows.append({
+                "season": season, "round": int(race["round"]), "race_date": race["date"],
+                "race_name": race["raceName"], "circuit_id": race["Circuit"]["circuitId"],
+                "circuit_name": race["Circuit"]["circuitName"],
+                "driver_id": driver["driverId"],
+                "driver_name": driver["givenName"] + " " + driver["familyName"],
+                "position": result["positionText"], "status": result["status"],
+                "source": "Jolpica", "constructor_id": result["Constructor"]["constructorId"],
+            })
+    return pd.DataFrame(rows)
+
+
+def load_kaggle():
+    # Read the Kaggle tables and join them into one row per driver and race.
     with ZipFile(DATA / "kaggle-f1.zip") as archive:
         def read(name):
             return pd.read_csv(archive.open(name + ".csv"), na_values=r"\N")
@@ -47,55 +93,8 @@ def kaggle_results():
     return rows
 
 
-def jolpica_races(season):
-    cache = DATA / f"jolpica_{season}.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
-
-    races = {}
-    offset = 0
-    while True:
-        url = f"{API}/{season}/results/?limit=100&offset={offset}"
-        request = Request(url, headers={"User-Agent": "CS439-F1Top10/1.0"})
-        with urlopen(request, timeout=60) as response:
-            page = json.load(response)["MRData"]
-        count = 0
-        for race in page["RaceTable"]["Races"]:
-            saved = races.setdefault(race["round"], {**race, "Results": []})
-            saved["Results"].extend(race["Results"])
-            count += len(race["Results"])
-        offset += count
-        if offset == int(page["total"]) and offset:
-            break
-        if not count or offset > int(page["total"]):
-            raise ValueError(f"Incomplete Jolpica response for {season}")
-        time.sleep(0.4)
-    records = list(races.values())
-    temporary = cache.with_suffix(".tmp")
-    temporary.write_text(json.dumps(records))
-    temporary.replace(cache)
-    return records
-
-
-def api_results(season):
-    rows = []
-    for race in jolpica_races(season):
-        for result in race["Results"]:
-            driver = result["Driver"]
-            rows.append({
-                "season": season, "round": int(race["round"]), "race_date": race["date"],
-                "race_name": race["raceName"], "circuit_id": race["Circuit"]["circuitId"],
-                "circuit_name": race["Circuit"]["circuitName"],
-                "driver_id": driver["driverId"],
-                "driver_name": driver["givenName"] + " " + driver["familyName"],
-                "position": result["positionText"], "status": result["status"],
-                "source": "Jolpica", "constructor_id": result["Constructor"]["constructorId"],
-            })
-    return pd.DataFrame(rows)
-
-
 def main():
-    historical = kaggle_results()
+    historical = load_kaggle()
     print("Kaggle race counts:", historical.groupby("season")["round"].nunique().to_dict(), flush=True)
     # Get 2024 from Jolpica only if Kaggle is missing a round.
     kaggle_2024_rounds = set(historical.loc[historical["season"] == 2024, "round"])

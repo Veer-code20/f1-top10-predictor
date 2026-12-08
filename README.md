@@ -65,23 +65,18 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 | `predict.py` | Builds features, trains models, and evaluates predictions |
 | `requirements.txt` | Python dependencies |
 
-## Running the Project
+## How to run the project?
 
-1. Install the dependencies:
+From the project folder:
 
-   `python3 -m pip install -r requirements.txt`
+```sh
+python3 -m pip install -r requirements.txt
+python3 predict.py
+```
 
-2. Download the [Kaggle dataset](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) and save the ZIP file as `data/kaggle-f1.zip`.
+`predict.py` uses the included `data/race_results.csv`. It prints the scores and an example race. The PNG graphs are in `results/`, and the four result CSVs are in `results/report/`.
 
-3. Prepare the dataset:
-
-   `python3 prepare_data.py`
-
-4. Run the models:
-
-   `python3 predict.py`
-
-   The script shows the two main models, the previous-race baseline, and one example race. Open `results/comparison.png` for the main scores and `results/feature_comparison.png` to see what changes when team and circuit history are added. The detailed CSVs are saved separately in `results/report/`.
+To rebuild the cleaned CSV, download the Kaggle ZIP, save it as `data/kaggle-f1.zip`, and run `python3 prepare_data.py` with internet access. This combines Kaggle results with the Jolpica-F1 API results. You can skip this step if you just want to run the predictor.
 
 ## Tools and Technologies
 
@@ -89,5 +84,9 @@ Python, Pandas, NumPy, scikit-learn, Matplotlib, and Git.
 
 ## Data Sources
 
-- [Formula 1 World Championship Dataset — Kaggle](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020)
+- [Formula 1 World Championship dataset by Rohan Rao (Kaggle)](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020)
 - [Jolpica-F1 API](https://github.com/jolpica/jolpica-f1)
+
+We used Kaggle and Jolpica data to make this CSV. It’s shared under CC BY-NC-SA 4.0 per Jolpica’s terms. 
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)  
+[Jolpica's terms](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md).

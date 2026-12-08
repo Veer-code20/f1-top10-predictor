@@ -1,0 +1,9 @@
+method,avg_correct,races,avg_picks,avg_correct_common_races
+Logistic Regression: driver + constructor,7.457142857142857,70,10.0,7.434782608695652
+Logistic Regression: driver + constructor + circuit,7.5285714285714285,70,10.0,7.507246376811594
+Logistic Regression: driver only,7.514285714285714,70,10.0,7.492753623188406
+Previous circuit,6.550724637681159,69,9.27536231884058,6.550724637681159
+Previous race,6.9,70,9.9,6.898550724637682
+Random Forest: driver + constructor,7.1571428571428575,70,10.0,7.159420289855072
+Random Forest: driver + constructor + circuit,7.371428571428571,70,10.0,7.36231884057971
+Random Forest: driver only,7.271428571428571,70,10.0,7.27536231884058

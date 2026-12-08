@@ -1,0 +1,560 @@
+season,round,method,correct,picks
+2023,1,Previous race,5,8
+2023,1,Previous circuit,5,10
+2023,1,Random Forest: driver only,6,10
+2023,1,Random Forest: driver + constructor,6,10
+2023,1,Random Forest: driver + constructor + circuit,5,10
+2023,1,Logistic Regression: driver only,6,10
+2023,1,Logistic Regression: driver + constructor,6,10
+2023,1,Logistic Regression: driver + constructor + circuit,6,10
+2023,2,Previous race,7,10
+2023,2,Previous circuit,9,10
+2023,2,Random Forest: driver only,7,10
+2023,2,Random Forest: driver + constructor,7,10
+2023,2,Random Forest: driver + constructor + circuit,8,10
+2023,2,Logistic Regression: driver only,8,10
+2023,2,Logistic Regression: driver + constructor,8,10
+2023,2,Logistic Regression: driver + constructor + circuit,9,10
+2023,3,Previous race,4,10
+2023,3,Previous circuit,3,9
+2023,3,Random Forest: driver only,6,10
+2023,3,Random Forest: driver + constructor,6,10
+2023,3,Random Forest: driver + constructor + circuit,5,10
+2023,3,Logistic Regression: driver only,5,10
+2023,3,Logistic Regression: driver + constructor,5,10
+2023,3,Logistic Regression: driver + constructor + circuit,5,10
+2023,4,Previous race,7,10
+2023,4,Previous circuit,6,8
+2023,4,Random Forest: driver only,9,10
+2023,4,Random Forest: driver + constructor,9,10
+2023,4,Random Forest: driver + constructor + circuit,8,10
+2023,4,Logistic Regression: driver only,8,10
+2023,4,Logistic Regression: driver + constructor,8,10
+2023,4,Logistic Regression: driver + constructor + circuit,8,10
+2023,5,Previous race,7,10
+2023,5,Previous circuit,7,10
+2023,5,Random Forest: driver only,8,10
+2023,5,Random Forest: driver + constructor,8,10
+2023,5,Random Forest: driver + constructor + circuit,8,10
+2023,5,Logistic Regression: driver only,8,10
+2023,5,Logistic Regression: driver + constructor,8,10
+2023,5,Logistic Regression: driver + constructor + circuit,8,10
+2023,6,Previous race,8,10
+2023,6,Previous circuit,7,9
+2023,6,Random Forest: driver only,7,10
+2023,6,Random Forest: driver + constructor,7,10
+2023,6,Random Forest: driver + constructor + circuit,8,10
+2023,6,Logistic Regression: driver only,8,10
+2023,6,Logistic Regression: driver + constructor,8,10
+2023,6,Logistic Regression: driver + constructor + circuit,8,10
+2023,7,Previous race,7,10
+2023,7,Previous circuit,7,10
+2023,7,Random Forest: driver only,8,10
+2023,7,Random Forest: driver + constructor,8,10
+2023,7,Random Forest: driver + constructor + circuit,8,10
+2023,7,Logistic Regression: driver only,9,10
+2023,7,Logistic Regression: driver + constructor,9,10
+2023,7,Logistic Regression: driver + constructor + circuit,9,10
+2023,8,Previous race,7,10
+2023,8,Previous circuit,8,10
+2023,8,Random Forest: driver only,7,10
+2023,8,Random Forest: driver + constructor,7,10
+2023,8,Random Forest: driver + constructor + circuit,7,10
+2023,8,Logistic Regression: driver only,8,10
+2023,8,Logistic Regression: driver + constructor,8,10
+2023,8,Logistic Regression: driver + constructor + circuit,8,10
+2023,9,Previous race,7,10
+2023,9,Previous circuit,6,8
+2023,9,Random Forest: driver only,8,10
+2023,9,Random Forest: driver + constructor,9,10
+2023,9,Random Forest: driver + constructor + circuit,9,10
+2023,9,Logistic Regression: driver only,9,10
+2023,9,Logistic Regression: driver + constructor,9,10
+2023,9,Logistic Regression: driver + constructor + circuit,9,10
+2023,10,Previous race,8,10
+2023,10,Previous circuit,7,8
+2023,10,Random Forest: driver only,7,10
+2023,10,Random Forest: driver + constructor,7,10
+2023,10,Random Forest: driver + constructor + circuit,7,10
+2023,10,Logistic Regression: driver only,7,10
+2023,10,Logistic Regression: driver + constructor,7,10
+2023,10,Logistic Regression: driver + constructor + circuit,7,10
+2023,11,Previous race,9,10
+2023,11,Previous circuit,8,9
+2023,11,Random Forest: driver only,9,10
+2023,11,Random Forest: driver + constructor,8,10
+2023,11,Random Forest: driver + constructor + circuit,9,10
+2023,11,Logistic Regression: driver only,9,10
+2023,11,Logistic Regression: driver + constructor,8,10
+2023,11,Logistic Regression: driver + constructor + circuit,8,10
+2023,12,Previous race,8,10
+2023,12,Previous circuit,6,9
+2023,12,Random Forest: driver only,8,10
+2023,12,Random Forest: driver + constructor,9,10
+2023,12,Random Forest: driver + constructor + circuit,8,10
+2023,12,Logistic Regression: driver only,9,10
+2023,12,Logistic Regression: driver + constructor,8,10
+2023,12,Logistic Regression: driver + constructor + circuit,9,10
+2023,13,Previous race,6,10
+2023,13,Previous circuit,7,10
+2023,13,Random Forest: driver only,7,10
+2023,13,Random Forest: driver + constructor,5,10
+2023,13,Random Forest: driver + constructor + circuit,7,10
+2023,13,Logistic Regression: driver only,7,10
+2023,13,Logistic Regression: driver + constructor,7,10
+2023,13,Logistic Regression: driver + constructor + circuit,7,10
+2023,14,Previous race,7,10
+2023,14,Previous circuit,7,9
+2023,14,Random Forest: driver only,7,10
+2023,14,Random Forest: driver + constructor,7,10
+2023,14,Random Forest: driver + constructor + circuit,8,10
+2023,14,Logistic Regression: driver only,8,10
+2023,14,Logistic Regression: driver + constructor,8,10
+2023,14,Logistic Regression: driver + constructor + circuit,8,10
+2023,15,Previous race,6,10
+2023,15,Previous circuit,7,8
+2023,15,Random Forest: driver only,8,10
+2023,15,Random Forest: driver + constructor,8,10
+2023,15,Random Forest: driver + constructor + circuit,8,10
+2023,15,Logistic Regression: driver only,7,10
+2023,15,Logistic Regression: driver + constructor,7,10
+2023,15,Logistic Regression: driver + constructor + circuit,7,10
+2023,16,Previous race,7,10
+2023,16,Previous circuit,7,8
+2023,16,Random Forest: driver only,9,10
+2023,16,Random Forest: driver + constructor,9,10
+2023,16,Random Forest: driver + constructor + circuit,9,10
+2023,16,Logistic Regression: driver only,9,10
+2023,16,Logistic Regression: driver + constructor,9,10
+2023,16,Logistic Regression: driver + constructor + circuit,9,10
+2023,17,Previous race,7,10
+2023,17,Previous circuit,6,9
+2023,17,Random Forest: driver only,7,10
+2023,17,Random Forest: driver + constructor,8,10
+2023,17,Random Forest: driver + constructor + circuit,7,10
+2023,17,Logistic Regression: driver only,8,10
+2023,17,Logistic Regression: driver + constructor,8,10
+2023,17,Logistic Regression: driver + constructor + circuit,8,10
+2023,18,Previous race,4,10
+2023,18,Previous circuit,5,9
+2023,18,Random Forest: driver only,6,10
+2023,18,Random Forest: driver + constructor,6,10
+2023,18,Random Forest: driver + constructor + circuit,5,10
+2023,18,Logistic Regression: driver only,5,10
+2023,18,Logistic Regression: driver + constructor,6,10
+2023,18,Logistic Regression: driver + constructor + circuit,5,10
+2023,19,Previous race,5,10
+2023,19,Previous circuit,8,10
+2023,19,Random Forest: driver only,7,10
+2023,19,Random Forest: driver + constructor,7,10
+2023,19,Random Forest: driver + constructor + circuit,8,10
+2023,19,Logistic Regression: driver only,8,10
+2023,19,Logistic Regression: driver + constructor,8,10
+2023,19,Logistic Regression: driver + constructor + circuit,8,10
+2023,20,Previous race,5,10
+2023,20,Previous circuit,7,10
+2023,20,Random Forest: driver only,6,10
+2023,20,Random Forest: driver + constructor,7,10
+2023,20,Random Forest: driver + constructor + circuit,7,10
+2023,20,Logistic Regression: driver only,7,10
+2023,20,Logistic Regression: driver + constructor,7,10
+2023,20,Logistic Regression: driver + constructor + circuit,7,10
+2023,21,Previous race,7,10
+2023,21,Random Forest: driver only,7,10
+2023,21,Random Forest: driver + constructor,7,10
+2023,21,Random Forest: driver + constructor + circuit,8,10
+2023,21,Logistic Regression: driver only,9,10
+2023,21,Logistic Regression: driver + constructor,9,10
+2023,21,Logistic Regression: driver + constructor + circuit,9,10
+2023,22,Previous race,8,10
+2023,22,Previous circuit,6,9
+2023,22,Random Forest: driver only,8,10
+2023,22,Random Forest: driver + constructor,8,10
+2023,22,Random Forest: driver + constructor + circuit,8,10
+2023,22,Logistic Regression: driver only,8,10
+2023,22,Logistic Regression: driver + constructor,9,10
+2023,22,Logistic Regression: driver + constructor + circuit,8,10
+2024,1,Previous race,9,10
+2024,1,Previous circuit,7,10
+2024,1,Random Forest: driver only,9,10
+2024,1,Random Forest: driver + constructor,8,10
+2024,1,Random Forest: driver + constructor + circuit,8,10
+2024,1,Logistic Regression: driver only,9,10
+2024,1,Logistic Regression: driver + constructor,10,10
+2024,1,Logistic Regression: driver + constructor + circuit,10,10
+2024,2,Previous race,8,9
+2024,2,Previous circuit,6,9
+2024,2,Random Forest: driver only,7,10
+2024,2,Random Forest: driver + constructor,6,10
+2024,2,Random Forest: driver + constructor + circuit,9,10
+2024,2,Logistic Regression: driver only,9,10
+2024,2,Logistic Regression: driver + constructor,9,10
+2024,2,Logistic Regression: driver + constructor + circuit,9,10
+2024,3,Previous race,6,9
+2024,3,Previous circuit,7,10
+2024,3,Random Forest: driver only,6,10
+2024,3,Random Forest: driver + constructor,6,10
+2024,3,Random Forest: driver + constructor + circuit,7,10
+2024,3,Logistic Regression: driver only,7,10
+2024,3,Logistic Regression: driver + constructor,7,10
+2024,3,Logistic Regression: driver + constructor + circuit,7,10
+2024,4,Previous race,7,10
+2024,4,Previous circuit,8,10
+2024,4,Random Forest: driver only,9,10
+2024,4,Random Forest: driver + constructor,9,10
+2024,4,Random Forest: driver + constructor + circuit,9,10
+2024,4,Logistic Regression: driver only,9,10
+2024,4,Logistic Regression: driver + constructor,9,10
+2024,4,Logistic Regression: driver + constructor + circuit,9,10
+2024,5,Previous race,9,10
+2024,5,Previous circuit,4,8
+2024,5,Random Forest: driver only,8,10
+2024,5,Random Forest: driver + constructor,8,10
+2024,5,Random Forest: driver + constructor + circuit,8,10
+2024,5,Logistic Regression: driver only,9,10
+2024,5,Logistic Regression: driver + constructor,9,10
+2024,5,Logistic Regression: driver + constructor + circuit,9,10
+2024,6,Previous race,8,10
+2024,6,Previous circuit,8,10
+2024,6,Random Forest: driver only,7,10
+2024,6,Random Forest: driver + constructor,7,10
+2024,6,Random Forest: driver + constructor + circuit,7,10
+2024,6,Logistic Regression: driver only,8,10
+2024,6,Logistic Regression: driver + constructor,8,10
+2024,6,Logistic Regression: driver + constructor + circuit,8,10
+2024,7,Previous race,8,10
+2024,7,Previous circuit,7,9
+2024,7,Random Forest: driver only,9,10
+2024,7,Random Forest: driver + constructor,8,10
+2024,7,Random Forest: driver + constructor + circuit,8,10
+2024,7,Logistic Regression: driver only,9,10
+2024,7,Logistic Regression: driver + constructor,9,10
+2024,7,Logistic Regression: driver + constructor + circuit,9,10
+2024,8,Previous race,8,10
+2024,8,Previous circuit,8,10
+2024,8,Random Forest: driver only,7,10
+2024,8,Random Forest: driver + constructor,8,10
+2024,8,Random Forest: driver + constructor + circuit,8,10
+2024,8,Logistic Regression: driver only,8,10
+2024,8,Logistic Regression: driver + constructor,8,10
+2024,8,Logistic Regression: driver + constructor + circuit,7,10
+2024,9,Previous race,6,10
+2024,9,Previous circuit,5,10
+2024,9,Random Forest: driver only,5,10
+2024,9,Random Forest: driver + constructor,6,10
+2024,9,Random Forest: driver + constructor + circuit,6,10
+2024,9,Logistic Regression: driver only,6,10
+2024,9,Logistic Regression: driver + constructor,6,10
+2024,9,Logistic Regression: driver + constructor + circuit,6,10
+2024,10,Previous race,7,10
+2024,10,Previous circuit,7,10
+2024,10,Random Forest: driver only,9,10
+2024,10,Random Forest: driver + constructor,8,10
+2024,10,Random Forest: driver + constructor + circuit,8,10
+2024,10,Logistic Regression: driver only,8,10
+2024,10,Logistic Regression: driver + constructor,8,10
+2024,10,Logistic Regression: driver + constructor + circuit,9,10
+2024,11,Previous race,7,10
+2024,11,Previous circuit,6,10
+2024,11,Random Forest: driver only,7,10
+2024,11,Random Forest: driver + constructor,6,10
+2024,11,Random Forest: driver + constructor + circuit,6,10
+2024,11,Logistic Regression: driver only,7,10
+2024,11,Logistic Regression: driver + constructor,7,10
+2024,11,Logistic Regression: driver + constructor + circuit,7,10
+2024,12,Previous race,5,10
+2024,12,Previous circuit,7,10
+2024,12,Random Forest: driver only,6,10
+2024,12,Random Forest: driver + constructor,6,10
+2024,12,Random Forest: driver + constructor + circuit,5,10
+2024,12,Logistic Regression: driver only,6,10
+2024,12,Logistic Regression: driver + constructor,5,10
+2024,12,Logistic Regression: driver + constructor + circuit,5,10
+2024,13,Previous race,7,10
+2024,13,Previous circuit,9,10
+2024,13,Random Forest: driver only,7,10
+2024,13,Random Forest: driver + constructor,8,10
+2024,13,Random Forest: driver + constructor + circuit,8,10
+2024,13,Logistic Regression: driver only,8,10
+2024,13,Logistic Regression: driver + constructor,8,10
+2024,13,Logistic Regression: driver + constructor + circuit,8,10
+2024,14,Previous race,7,10
+2024,14,Previous circuit,7,10
+2024,14,Random Forest: driver only,7,10
+2024,14,Random Forest: driver + constructor,8,10
+2024,14,Random Forest: driver + constructor + circuit,8,10
+2024,14,Logistic Regression: driver only,7,10
+2024,14,Logistic Regression: driver + constructor,7,10
+2024,14,Logistic Regression: driver + constructor + circuit,8,10
+2024,15,Previous race,8,10
+2024,15,Previous circuit,8,10
+2024,15,Random Forest: driver only,8,10
+2024,15,Random Forest: driver + constructor,8,10
+2024,15,Random Forest: driver + constructor + circuit,9,10
+2024,15,Logistic Regression: driver only,9,10
+2024,15,Logistic Regression: driver + constructor,9,10
+2024,15,Logistic Regression: driver + constructor + circuit,10,10
+2024,16,Previous race,8,10
+2024,16,Previous circuit,8,10
+2024,16,Random Forest: driver only,7,10
+2024,16,Random Forest: driver + constructor,7,10
+2024,16,Random Forest: driver + constructor + circuit,8,10
+2024,16,Logistic Regression: driver only,8,10
+2024,16,Logistic Regression: driver + constructor,8,10
+2024,16,Logistic Regression: driver + constructor + circuit,8,10
+2024,17,Previous race,7,9
+2024,17,Previous circuit,6,10
+2024,17,Random Forest: driver only,8,10
+2024,17,Random Forest: driver + constructor,7,10
+2024,17,Random Forest: driver + constructor + circuit,8,10
+2024,17,Logistic Regression: driver only,8,10
+2024,17,Logistic Regression: driver + constructor,7,10
+2024,17,Logistic Regression: driver + constructor + circuit,8,10
+2024,18,Previous race,7,9
+2024,18,Previous circuit,7,9
+2024,18,Random Forest: driver only,9,10
+2024,18,Random Forest: driver + constructor,8,10
+2024,18,Random Forest: driver + constructor + circuit,9,10
+2024,18,Logistic Regression: driver only,9,10
+2024,18,Logistic Regression: driver + constructor,9,10
+2024,18,Logistic Regression: driver + constructor + circuit,9,10
+2024,19,Previous race,8,10
+2024,19,Previous circuit,5,9
+2024,19,Random Forest: driver only,7,10
+2024,19,Random Forest: driver + constructor,8,10
+2024,19,Random Forest: driver + constructor + circuit,7,10
+2024,19,Logistic Regression: driver only,7,10
+2024,19,Logistic Regression: driver + constructor,7,10
+2024,19,Logistic Regression: driver + constructor + circuit,7,10
+2024,20,Previous race,7,10
+2024,20,Previous circuit,7,9
+2024,20,Random Forest: driver only,9,10
+2024,20,Random Forest: driver + constructor,7,10
+2024,20,Random Forest: driver + constructor + circuit,7,10
+2024,20,Logistic Regression: driver only,7,10
+2024,20,Logistic Regression: driver + constructor,7,10
+2024,20,Logistic Regression: driver + constructor + circuit,7,10
+2024,21,Previous race,7,9
+2024,21,Previous circuit,6,10
+2024,21,Random Forest: driver only,6,10
+2024,21,Random Forest: driver + constructor,7,10
+2024,21,Random Forest: driver + constructor + circuit,6,10
+2024,21,Logistic Regression: driver only,6,10
+2024,21,Logistic Regression: driver + constructor,6,10
+2024,21,Logistic Regression: driver + constructor + circuit,6,10
+2024,22,Previous race,7,10
+2024,22,Previous circuit,7,10
+2024,22,Random Forest: driver only,7,10
+2024,22,Random Forest: driver + constructor,8,10
+2024,22,Random Forest: driver + constructor + circuit,9,10
+2024,22,Logistic Regression: driver only,8,10
+2024,22,Logistic Regression: driver + constructor,9,10
+2024,22,Logistic Regression: driver + constructor + circuit,10,10
+2024,23,Previous race,6,10
+2024,23,Previous circuit,7,10
+2024,23,Random Forest: driver only,7,10
+2024,23,Random Forest: driver + constructor,6,10
+2024,23,Random Forest: driver + constructor + circuit,6,10
+2024,23,Logistic Regression: driver only,8,10
+2024,23,Logistic Regression: driver + constructor,7,10
+2024,23,Logistic Regression: driver + constructor + circuit,7,10
+2024,24,Previous race,8,10
+2024,24,Previous circuit,7,10
+2024,24,Random Forest: driver only,10,10
+2024,24,Random Forest: driver + constructor,8,10
+2024,24,Random Forest: driver + constructor + circuit,9,10
+2024,24,Logistic Regression: driver only,9,10
+2024,24,Logistic Regression: driver + constructor,9,10
+2024,24,Logistic Regression: driver + constructor + circuit,8,10
+2025,1,Previous race,7,10
+2025,1,Previous circuit,5,8
+2025,1,Random Forest: driver only,6,10
+2025,1,Random Forest: driver + constructor,6,10
+2025,1,Random Forest: driver + constructor + circuit,6,10
+2025,1,Logistic Regression: driver only,8,10
+2025,1,Logistic Regression: driver + constructor,7,10
+2025,1,Logistic Regression: driver + constructor + circuit,7,10
+2025,2,Previous race,7,10
+2025,2,Previous circuit,5,9
+2025,2,Random Forest: driver only,7,10
+2025,2,Random Forest: driver + constructor,7,10
+2025,2,Random Forest: driver + constructor + circuit,6,10
+2025,2,Logistic Regression: driver only,6,10
+2025,2,Logistic Regression: driver + constructor,6,10
+2025,2,Logistic Regression: driver + constructor + circuit,6,10
+2025,3,Previous race,7,10
+2025,3,Previous circuit,6,9
+2025,3,Random Forest: driver only,7,10
+2025,3,Random Forest: driver + constructor,7,10
+2025,3,Random Forest: driver + constructor + circuit,7,10
+2025,3,Logistic Regression: driver only,7,10
+2025,3,Logistic Regression: driver + constructor,7,10
+2025,3,Logistic Regression: driver + constructor + circuit,7,10
+2025,4,Previous race,7,10
+2025,4,Previous circuit,6,9
+2025,4,Random Forest: driver only,6,10
+2025,4,Random Forest: driver + constructor,6,10
+2025,4,Random Forest: driver + constructor + circuit,6,10
+2025,4,Logistic Regression: driver only,6,10
+2025,4,Logistic Regression: driver + constructor,7,10
+2025,4,Logistic Regression: driver + constructor + circuit,7,10
+2025,5,Previous race,6,10
+2025,5,Previous circuit,6,9
+2025,5,Random Forest: driver only,9,10
+2025,5,Random Forest: driver + constructor,7,10
+2025,5,Random Forest: driver + constructor + circuit,9,10
+2025,5,Logistic Regression: driver only,9,10
+2025,5,Logistic Regression: driver + constructor,8,10
+2025,5,Logistic Regression: driver + constructor + circuit,8,10
+2025,6,Previous race,9,10
+2025,6,Previous circuit,7,9
+2025,6,Random Forest: driver only,8,10
+2025,6,Random Forest: driver + constructor,9,10
+2025,6,Random Forest: driver + constructor + circuit,10,10
+2025,6,Logistic Regression: driver only,9,10
+2025,6,Logistic Regression: driver + constructor,10,10
+2025,6,Logistic Regression: driver + constructor + circuit,9,10
+2025,7,Previous race,9,10
+2025,7,Previous circuit,8,9
+2025,7,Random Forest: driver only,8,10
+2025,7,Random Forest: driver + constructor,8,10
+2025,7,Random Forest: driver + constructor + circuit,9,10
+2025,7,Logistic Regression: driver only,8,10
+2025,7,Logistic Regression: driver + constructor,9,10
+2025,7,Logistic Regression: driver + constructor + circuit,9,10
+2025,8,Previous race,8,10
+2025,8,Previous circuit,7,10
+2025,8,Random Forest: driver only,7,10
+2025,8,Random Forest: driver + constructor,7,10
+2025,8,Random Forest: driver + constructor + circuit,7,10
+2025,8,Logistic Regression: driver only,7,10
+2025,8,Logistic Regression: driver + constructor,7,10
+2025,8,Logistic Regression: driver + constructor + circuit,7,10
+2025,9,Previous race,6,10
+2025,9,Previous circuit,7,9
+2025,9,Random Forest: driver only,6,10
+2025,9,Random Forest: driver + constructor,6,10
+2025,9,Random Forest: driver + constructor + circuit,6,10
+2025,9,Logistic Regression: driver only,7,10
+2025,9,Logistic Regression: driver + constructor,6,10
+2025,9,Logistic Regression: driver + constructor + circuit,6,10
+2025,10,Previous race,7,10
+2025,10,Previous circuit,6,9
+2025,10,Random Forest: driver only,7,10
+2025,10,Random Forest: driver + constructor,7,10
+2025,10,Random Forest: driver + constructor + circuit,7,10
+2025,10,Logistic Regression: driver only,7,10
+2025,10,Logistic Regression: driver + constructor,7,10
+2025,10,Logistic Regression: driver + constructor + circuit,7,10
+2025,11,Previous race,7,10
+2025,11,Previous circuit,4,7
+2025,11,Random Forest: driver only,5,10
+2025,11,Random Forest: driver + constructor,5,10
+2025,11,Random Forest: driver + constructor + circuit,5,10
+2025,11,Logistic Regression: driver only,5,10
+2025,11,Logistic Regression: driver + constructor,5,10
+2025,11,Logistic Regression: driver + constructor + circuit,5,10
+2025,12,Previous race,6,10
+2025,12,Previous circuit,8,10
+2025,12,Random Forest: driver only,7,10
+2025,12,Random Forest: driver + constructor,6,10
+2025,12,Random Forest: driver + constructor + circuit,7,10
+2025,12,Logistic Regression: driver only,7,10
+2025,12,Logistic Regression: driver + constructor,6,10
+2025,12,Logistic Regression: driver + constructor + circuit,7,10
+2025,13,Previous race,7,10
+2025,13,Previous circuit,5,8
+2025,13,Random Forest: driver only,7,10
+2025,13,Random Forest: driver + constructor,7,10
+2025,13,Random Forest: driver + constructor + circuit,7,10
+2025,13,Logistic Regression: driver only,8,10
+2025,13,Logistic Regression: driver + constructor,7,10
+2025,13,Logistic Regression: driver + constructor + circuit,8,10
+2025,14,Previous race,7,10
+2025,14,Previous circuit,6,9
+2025,14,Random Forest: driver only,6,10
+2025,14,Random Forest: driver + constructor,7,10
+2025,14,Random Forest: driver + constructor + circuit,7,10
+2025,14,Logistic Regression: driver only,7,10
+2025,14,Logistic Regression: driver + constructor,7,10
+2025,14,Logistic Regression: driver + constructor + circuit,7,10
+2025,15,Previous race,5,10
+2025,15,Previous circuit,4,9
+2025,15,Random Forest: driver only,5,10
+2025,15,Random Forest: driver + constructor,5,10
+2025,15,Random Forest: driver + constructor + circuit,4,10
+2025,15,Logistic Regression: driver only,4,10
+2025,15,Logistic Regression: driver + constructor,4,10
+2025,15,Logistic Regression: driver + constructor + circuit,4,10
+2025,16,Previous race,5,10
+2025,16,Previous circuit,7,8
+2025,16,Random Forest: driver only,8,10
+2025,16,Random Forest: driver + constructor,7,10
+2025,16,Random Forest: driver + constructor + circuit,6,10
+2025,16,Logistic Regression: driver only,8,10
+2025,16,Logistic Regression: driver + constructor,7,10
+2025,16,Logistic Regression: driver + constructor + circuit,8,10
+2025,17,Previous race,7,10
+2025,17,Previous circuit,5,10
+2025,17,Random Forest: driver only,6,10
+2025,17,Random Forest: driver + constructor,6,10
+2025,17,Random Forest: driver + constructor + circuit,7,10
+2025,17,Logistic Regression: driver only,5,10
+2025,17,Logistic Regression: driver + constructor,6,10
+2025,17,Logistic Regression: driver + constructor + circuit,6,10
+2025,18,Previous race,7,10
+2025,18,Previous circuit,8,9
+2025,18,Random Forest: driver only,7,10
+2025,18,Random Forest: driver + constructor,7,10
+2025,18,Random Forest: driver + constructor + circuit,8,10
+2025,18,Logistic Regression: driver only,6,10
+2025,18,Logistic Regression: driver + constructor,7,10
+2025,18,Logistic Regression: driver + constructor + circuit,7,10
+2025,19,Previous race,8,10
+2025,19,Previous circuit,6,9
+2025,19,Random Forest: driver only,6,10
+2025,19,Random Forest: driver + constructor,6,10
+2025,19,Random Forest: driver + constructor + circuit,8,10
+2025,19,Logistic Regression: driver only,8,10
+2025,19,Logistic Regression: driver + constructor,8,10
+2025,19,Logistic Regression: driver + constructor + circuit,8,10
+2025,20,Previous race,7,10
+2025,20,Previous circuit,6,9
+2025,20,Random Forest: driver only,9,10
+2025,20,Random Forest: driver + constructor,9,10
+2025,20,Random Forest: driver + constructor + circuit,8,10
+2025,20,Logistic Regression: driver only,8,10
+2025,20,Logistic Regression: driver + constructor,7,10
+2025,20,Logistic Regression: driver + constructor + circuit,7,10
+2025,21,Previous race,6,10
+2025,21,Previous circuit,6,10
+2025,21,Random Forest: driver only,7,10
+2025,21,Random Forest: driver + constructor,6,10
+2025,21,Random Forest: driver + constructor + circuit,6,10
+2025,21,Logistic Regression: driver only,6,10
+2025,21,Logistic Regression: driver + constructor,6,10
+2025,21,Logistic Regression: driver + constructor + circuit,6,10
+2025,22,Previous race,6,10
+2025,22,Previous circuit,6,9
+2025,22,Random Forest: driver only,7,10
+2025,22,Random Forest: driver + constructor,8,10
+2025,22,Random Forest: driver + constructor + circuit,8,10
+2025,22,Logistic Regression: driver only,7,10
+2025,22,Logistic Regression: driver + constructor,6,10
+2025,22,Logistic Regression: driver + constructor + circuit,7,10
+2025,23,Previous race,5,10
+2025,23,Previous circuit,7,8
+2025,23,Random Forest: driver only,8,10
+2025,23,Random Forest: driver + constructor,8,10
+2025,23,Random Forest: driver + constructor + circuit,7,10
+2025,23,Logistic Regression: driver only,7,10
+2025,23,Logistic Regression: driver + constructor,7,10
+2025,23,Logistic Regression: driver + constructor + circuit,7,10
+2025,24,Previous race,6,10
+2025,24,Previous circuit,8,10
+2025,24,Random Forest: driver only,7,10
+2025,24,Random Forest: driver + constructor,5,10
+2025,24,Random Forest: driver + constructor + circuit,7,10
+2025,24,Logistic Regression: driver only,7,10
+2025,24,Logistic Regression: driver + constructor,7,10
+2025,24,Logistic Regression: driver + constructor + circuit,6,10
