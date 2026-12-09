@@ -63,6 +63,7 @@ Logistic Regression achieved the highest overall score. Circuit history provided
 |---|---|
 | `prepare_data.py` | Loads, combines, and cleans race data |
 | `predict.py` | Builds features, trains models, and evaluates predictions |
+| `plots.py` | Makes four plots in `results/`: team top 10 rate, drivers with no circuit history, driver consistency, and model performance by season |
 | `requirements.txt` | Python dependencies |
 
 ## How to run the project?
@@ -72,9 +73,12 @@ From the project folder:
 ```sh
 python3 -m pip install -r requirements.txt
 python3 predict.py
+python3 plots.py
 ```
 
 `predict.py` uses the included `data/race_results.csv`. It prints the scores and an example race. The PNG graphs are in `results/`, and the four result CSVs are in `results/report/`.
+
+`plots.py` saves four PNGs in `results/`: `team_top10_rate.png`, `no_circuit_history.png`, `driver_consistency.png`, and `season_performance.png`. Run it after `predict.py`, because one plot reads `results/report/season_summary.csv`. It does not retrain any models.
 
 To rebuild the cleaned CSV, download the Kaggle ZIP, save it as `data/kaggle-f1.zip`, and run `python3 prepare_data.py` with internet access. This combines Kaggle results with the Jolpica-F1 API results. You can skip this step if you just want to run the predictor.
 
