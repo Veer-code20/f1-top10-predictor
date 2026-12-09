@@ -4,6 +4,10 @@
 /results/*
 !/results/comparison.png
 !/results/feature_comparison.png
+!/results/team_top10_rate.png
+!/results/no_circuit_history.png
+!/results/driver_consistency.png
+!/results/season_performance.png
 !/results/report/
 /results/report/*
 !/results/report/picks.csv
