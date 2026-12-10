@@ -72,6 +72,7 @@ From the project folder:
 
 ```sh
 python3 -m pip install -r requirements.txt
+python3 prepare_data.py
 python3 predict.py
 python3 plots.py
 ```
